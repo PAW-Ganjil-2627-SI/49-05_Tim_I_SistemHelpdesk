@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 $koneksi = mysqli_connect("localhost", "root", "", "db_teknisi");
 

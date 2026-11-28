@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 include 'koneksi.php';
 
 $query = mysqli_query($koneksi, "SELECT * FROM teknisi ORDER BY id DESC");
