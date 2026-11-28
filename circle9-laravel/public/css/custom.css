@@ -1,0 +1,226 @@
+:root {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-hover: #21262d;
+    --border-color: #30363d;
+    --text-primary: #f0f6fc;
+    --text-secondary: #8b949e;
+    --gold-primary: #d4af37;
+    --gold-hover: #f1e05a;
+    --gold-dark: #b8860b;
+
+    color-scheme: dark;
+}
+
+/* BODY */
+
+body {
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+
+.navbar-github {
+    background-color: var(--bg-secondary) !important;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar-github .navbar-brand {
+    color: var(--gold-primary) !important;
+}
+
+.navbar-github .nav-link {
+    color: var(--text-secondary) !important;
+}
+
+.navbar-github .nav-link:hover,
+.navbar-github .nav-link.active {
+    color: var(--gold-hover) !important;
+}
+
+/* CARDS */
+
+.card-custom {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color) !important;
+    border-radius: 10px;
+    padding: 24px;
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+.card-custom h1,
+.card-custom h2,
+.card-custom h3,
+.card-custom h4,
+.card-custom label {
+    color: var(--text-primary);
+}
+
+/* BUTTON GOLD */
+
+.btn-custom-gold {
+    display: inline-block;
+    background-color: var(--gold-primary) !important;
+    color: var(--bg-primary) !important;
+    border: 1px solid var(--gold-primary) !important;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-custom-gold:hover {
+    background-color: var(--gold-hover) !important;
+    border-color: var(--gold-hover) !important;
+    color: var(--bg-primary) !important;
+}
+
+/* OUTLINE GOLD */
+
+.btn-outline-gold {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--gold-primary);
+    border: 1px solid var(--gold-primary);
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-outline-gold:hover {
+    background-color: rgba(212, 175, 55, 0.15);
+    color: var(--gold-hover);
+    border-color: var(--gold-hover);
+}
+
+/* TABLE */
+
+.table-github {
+    --bs-table-bg: #161b22;
+    --bs-table-color: #f0f6fc;
+    --bs-table-border-color: #30363d;
+    --bs-table-hover-bg: #21262d;
+    --bs-table-hover-color: #f0f6fc;
+
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.table-github th,
+.table-github td {
+    padding: 14px 12px;
+    border-color: var(--border-color);
+}
+
+.table-github thead th {
+    color: var(--gold-primary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table-github tbody tr:hover {
+    background-color: var(--bg-hover);
+}
+
+/* FORM INPUT */
+
+.form-control-github,
+.form-select-github {
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 6px;
+    padding: 10px 12px;
+    width: 100%;
+}
+
+.form-control-github:focus,
+.form-select-github:focus {
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--gold-primary) !important;
+    box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25) !important;
+    outline: none;
+}
+
+.form-control-github::placeholder {
+    color: var(--text-secondary);
+}
+
+.form-select-github option {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.form-label {
+    color: var(--text-primary);
+}
+
+/* BADGES */
+
+.badge-gold {
+    background-color: rgba(212, 175, 55, 0.15);
+    color: var(--gold-hover);
+    border: 1px solid var(--gold-primary);
+}
+
+.badge-draft {
+    background-color: rgba(139, 148, 158, 0.15);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+/* TEXT */
+
+.text-gold {
+    color: var(--gold-primary) !important;
+}
+
+.text-github-muted {
+    color: var(--text-secondary) !important;
+}
+
+/* LINKS */
+
+a {
+    color: var(--gold-primary);
+}
+
+a:hover {
+    color: var(--gold-hover);
+}
+
+/* ALERTS */
+
+.alert-success {
+    background-color: rgba(35, 134, 54, 0.15);
+    color: #7ee787;
+    border: 1px solid #238636;
+}
+
+.alert-danger {
+    background-color: rgba(248, 81, 73, 0.15);
+    color: #ff7b72;
+    border: 1px solid #f85149;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .card-custom {
+        padding: 18px;
+    }
+
+    .btn-custom-gold,
+    .btn-outline-gold {
+        padding: 8px 12px;
+    }
+}
