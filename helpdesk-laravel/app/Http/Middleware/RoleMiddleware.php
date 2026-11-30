@@ -8,21 +8,23 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RoleMiddleware
 {
+    /**
+     * Handle an incoming request.
+     *
+     * @param  Closure(Request): (Response)  $next
+     */
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
         $user = $request->user();
 
-        // 1. Belum login? Arahkan ke halaman login
         if (! $user) {
-            return redirect()->route('login');
+            abort(403, 'Anda harus login terlebih dahulu.');
         }
 
-        // 2. Sudah login, tapi perannya tidak ada di daftar? Tolak
-        if (! $user->hasRole(...$roles)) {
-            abort(403, 'Akses ditolak! Peran Anda tidak memiliki izin untuk mengakses halaman ini.');
+        if (! in_array($user->role, $roles, true)) {
+            abort(403, 'Anda tidak memiliki hak akses untuk melakukan aksi ini.');
         }
 
-        // 3. Lolos: lanjut ke controller
         return $next($request);
     }
 }

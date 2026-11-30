@@ -2,68 +2,54 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\View\View;
 
 class AuthController extends Controller
 {
-    public function showLogin()
+    public function showLogin(): View|RedirectResponse
     {
+        if (Auth::check()) {
+            return redirect()->route('aset.index');
+        }
+
         return view('auth.login');
     }
 
-    public function login(Request $request)
+    public function login(Request $request): RedirectResponse
     {
-        $credentials = $request->validate([
-            'username' => 'required|string',
-            'password' => 'required|string',
-        ]);
+        $credentials = $request->validate(
+            [
+                'username' => ['required', 'string'],
+                'password' => ['required', 'string'],
+            ],
+            [
+                'username.required' => 'Username wajib diisi.',
+                'password.required' => 'Password wajib diisi.',
+            ]
+        );
 
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
-            return redirect()->intended(route('faq.daftar'));
+
+            return redirect()->route('aset.index')
+                ->with('success', 'Selamat datang, ' . Auth::user()->username . '!');
         }
 
-        return back()->withErrors([
-            'username' => 'Username atau password salah.',
-        ])->onlyInput('username');
+        return back()
+            ->withErrors(['username' => 'Username atau password salah.'])
+            ->onlyInput('username');
     }
 
-    // Menampilkan form buat akun (Register)
-    public function showRegister()
-    {
-        return view('auth.register');
-    }
-
-    // Memproses pembuatan akun baru dengan role otomatis 'user'
-    public function register(Request $request)
-    {
-        $data = $request->validate([
-            'username' => 'required|string|max:50|unique:users,username',
-            'password' => 'required|string|min:6|confirmed',
-        ]);
-
-        $user = User::create([
-            'username' => $data['username'],
-            'password' => Hash::make($data['password']),
-            'role'     => 'user',
-        ]);
-
-        // Otomatis login setelah berhasil mendaftar
-        Auth::login($user);
-        $request->session()->regenerate();
-
-        return redirect()->route('faq.daftar')->with('success', 'Akun berhasil dibuat! Selamat datang, ' . $user->username . '.');
-    }
-
-    public function logout(Request $request)
+    public function logout(Request $request): RedirectResponse
     {
         Auth::logout();
+
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('faq.daftar');
+        return redirect()->route('aset.index')->with('success', 'Anda berhasil logout.');
     }
 }
