@@ -25,31 +25,21 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'username' => fake()->unique()->userName(),
+            'name' => fake()->name(),
+            'email' => fake()->unique()->safeEmail(),
+            'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
-            'role' => 'user',
-            'departemen_id' => null,
             'remember_token' => Str::random(10),
         ];
     }
 
     /**
-     * Set the user role to admin.
+     * Indicate that the model's email address should be unverified.
      */
-    public function admin(): static
+    public function unverified(): static
     {
         return $this->state(fn (array $attributes) => [
-            'role' => 'admin',
-        ]);
-    }
-
-    /**
-     * Set the user role to teknisi.
-     */
-    public function teknisi(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'role' => 'teknisi',
+            'email_verified_at' => null,
         ]);
     }
 }
