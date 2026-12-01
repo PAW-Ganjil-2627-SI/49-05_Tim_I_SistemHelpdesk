@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="id" data-bs-theme="dark">
 <head>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('css/custom.css') }}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar Teknisi | IT Helpdesk</title>
@@ -49,7 +47,7 @@
                 Daftar Teknisi
             </h2>
             <p class="text-github-muted">
-                Manajemen data teknisi IT Support
+                Kelola data teknisi IT Support, keahlian khusus, dan kontak internal untuk mendukung layanan IT Helpdesk.
             </p>
         </div>
 
@@ -124,7 +122,7 @@
                         <tr>
                             <td colspan="6"
                                 class="text-center text-github-muted py-4">
-                                Belum ada data teknisi.
+                                Belum ada data teknisi yang terdaftar dalam sistem.
                             </td>
                         </tr>
                     @endforelse
