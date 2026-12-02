@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DepartemenController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\GangguanController;
+use App\Http\Controllers\ReferensiFaqController;
 use App\Http\Controllers\StatusLayananController;
 use App\Http\Controllers\TeknisiController;
 use Illuminate\Support\Facades\Route;
@@ -17,6 +18,7 @@ Route::view('/dashboard', 'templates.dashboard')->name('dashboard');
 
 // Modul C: Daftar Knowledge Base / FAQ (Ryan - Publik)
 Route::get('/faq', [FaqController::class, 'daftar'])->name('faq.daftar');
+Route::get('/faq/referensi', [ReferensiFaqController::class, 'index'])->name('faq.referensi');
 
 // Modul A: Gangguan & Status Layanan (Hasna - Publik)
 Route::get('/kategori', [GangguanController::class, 'daftar'])->name('kategori.index');
