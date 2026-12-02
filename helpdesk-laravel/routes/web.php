@@ -7,6 +7,7 @@ use App\Http\Controllers\FaqController;
 use App\Http\Controllers\GangguanController;
 use App\Http\Controllers\StatusLayananController;
 use App\Http\Controllers\TeknisiController;
+use App\Http\Controllers\WilayahController;
 use Illuminate\Support\Facades\Route;
 
 // =========================================================
@@ -51,6 +52,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/faq/tambah', [FaqController::class, 'create'])
         ->can('kelola-faq-baru')
         ->name('faq.create');
+
     Route::post('/faq', [FaqController::class, 'store'])
         ->can('kelola-faq-baru')
         ->name('faq.store');
@@ -59,6 +61,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/faq/{faq}/edit', [FaqController::class, 'edit'])
             ->can('update', 'faq')
             ->name('faq.edit');
+
         Route::put('/faq/{faq}', [FaqController::class, 'update'])
             ->can('update', 'faq')
             ->name('faq.update');
@@ -72,51 +75,97 @@ Route::middleware('auth')->group(function () {
     // ---------------------------------------------------------
     // MODUL B: TEKNISI & SUPPORT STAFF (TIAN)
     // ---------------------------------------------------------
-    Route::get('/teknisi', [TeknisiController::class, 'daftar'])->name('teknisi.index');
-    Route::get('/daftar-teknisi', [TeknisiController::class, 'daftar'])->name('teknisi.daftar');
+    Route::get('/teknisi', [TeknisiController::class, 'daftar'])
+        ->name('teknisi.index');
+
+    Route::get('/daftar-teknisi', [TeknisiController::class, 'daftar'])
+        ->name('teknisi.daftar');
+
+    // W11 - Consume API Publik
+    Route::get('/teknisi/wilayah', [WilayahController::class, 'index'])
+        ->name('teknisi.wilayah');
 
     Route::middleware('role:admin')->group(function () {
-        Route::get('/tambah-teknisi', [TeknisiController::class, 'tambah'])->name('teknisi.tambah');
-        Route::post('/teknisi', [TeknisiController::class, 'store'])->name('teknisi.store');
-        Route::delete('/teknisi/{teknisi}', [TeknisiController::class, 'destroy'])->name('teknisi.destroy');
+        Route::get('/tambah-teknisi', [TeknisiController::class, 'tambah'])
+            ->name('teknisi.tambah');
+
+        Route::post('/teknisi', [TeknisiController::class, 'store'])
+            ->name('teknisi.store');
+
+        Route::delete('/teknisi/{teknisi}', [TeknisiController::class, 'destroy'])
+            ->name('teknisi.destroy');
     });
 
     Route::middleware('role:admin,teknisi')->group(function () {
-        Route::get('/teknisi/{teknisi}/edit', [TeknisiController::class, 'edit'])->name('teknisi.edit');
-        Route::put('/teknisi/{teknisi}', [TeknisiController::class, 'update'])->name('teknisi.update');
+        Route::get('/teknisi/{teknisi}/edit', [TeknisiController::class, 'edit'])
+            ->name('teknisi.edit');
+
+        Route::put('/teknisi/{teknisi}', [TeknisiController::class, 'update'])
+            ->name('teknisi.update');
     });
 
     // ---------------------------------------------------------
     // MODUL A: GANGGUAN & STATUS LAYANAN (HASNA)
     // ---------------------------------------------------------
-    Route::get('/gangguan', [GangguanController::class, 'index'])->name('gangguan.index');
-    Route::post('/gangguan', [GangguanController::class, 'store'])->name('gangguan.store');
-    Route::get('/gangguan/{gangguan}/edit', [GangguanController::class, 'edit'])->name('gangguan.edit');
-    Route::put('/gangguan/{gangguan}', [GangguanController::class, 'update'])->name('gangguan.update');
-    Route::delete('/gangguan/{gangguan}', [GangguanController::class, 'destroy'])->name('gangguan.destroy');
+    Route::get('/gangguan', [GangguanController::class, 'index'])
+        ->name('gangguan.index');
+
+    Route::post('/gangguan', [GangguanController::class, 'store'])
+        ->name('gangguan.store');
+
+    Route::get('/gangguan/{gangguan}/edit', [GangguanController::class, 'edit'])
+        ->name('gangguan.edit');
+
+    Route::put('/gangguan/{gangguan}', [GangguanController::class, 'update'])
+        ->name('gangguan.update');
+
+    Route::delete('/gangguan/{gangguan}', [GangguanController::class, 'destroy'])
+        ->name('gangguan.destroy');
 
     // ---------------------------------------------------------
     // MODUL D: DEPARTEMEN & ASET PC (EPAN)
     // ---------------------------------------------------------
     Route::middleware('role:admin')->group(function () {
-        Route::get('/departemen/create', [DepartemenController::class, 'create'])->name('departemen.create');
-        Route::post('/departemen', [DepartemenController::class, 'store'])->name('departemen.store');
-        Route::get('/departemen/{departemen}/edit', [DepartemenController::class, 'edit'])->name('departemen.edit');
-        Route::put('/departemen/{departemen}', [DepartemenController::class, 'update'])->name('departemen.update');
-        Route::delete('/departemen/{departemen}', [DepartemenController::class, 'destroy'])->name('departemen.destroy');
+        Route::get('/departemen/create', [DepartemenController::class, 'create'])
+            ->name('departemen.create');
 
-        Route::get('/aset/create', [AsetController::class, 'create'])->name('aset.create');
-        Route::post('/aset', [AsetController::class, 'store'])->name('aset.store');
-        Route::get('/aset/{aset}/edit', [AsetController::class, 'edit'])->name('aset.edit');
-        Route::put('/aset/{aset}', [AsetController::class, 'update'])->name('aset.update');
-        Route::delete('/aset/{aset}', [AsetController::class, 'destroy'])->name('aset.destroy');
+        Route::post('/departemen', [DepartemenController::class, 'store'])
+            ->name('departemen.store');
+
+        Route::get('/departemen/{departemen}/edit', [DepartemenController::class, 'edit'])
+            ->name('departemen.edit');
+
+        Route::put('/departemen/{departemen}', [DepartemenController::class, 'update'])
+            ->name('departemen.update');
+
+        Route::delete('/departemen/{departemen}', [DepartemenController::class, 'destroy'])
+            ->name('departemen.destroy');
+
+        Route::get('/aset/create', [AsetController::class, 'create'])
+            ->name('aset.create');
+
+        Route::post('/aset', [AsetController::class, 'store'])
+            ->name('aset.store');
+
+        Route::get('/aset/{aset}/edit', [AsetController::class, 'edit'])
+            ->name('aset.edit');
+
+        Route::put('/aset/{aset}', [AsetController::class, 'update'])
+            ->name('aset.update');
+
+        Route::delete('/aset/{aset}', [AsetController::class, 'destroy'])
+            ->name('aset.destroy');
     });
 
     Route::middleware('role:admin,teknisi')->group(function () {
-        Route::get('/aset/{aset}/kondisi', [AsetController::class, 'editKondisi'])->name('aset.kondisi.edit');
-        Route::patch('/aset/{aset}/kondisi', [AsetController::class, 'updateKondisi'])->name('aset.kondisi.update');
+        Route::get('/aset/{aset}/kondisi', [AsetController::class, 'editKondisi'])
+            ->name('aset.kondisi.edit');
+
+        Route::patch('/aset/{aset}/kondisi', [AsetController::class, 'updateKondisi'])
+            ->name('aset.kondisi.update');
     });
 });
 
 // Detail Aset ditaruh paling bawah agar tidak menabrak '/aset/create'
-Route::get('/aset/{aset}', [AsetController::class, 'show'])->name('aset.show');
+Route::get('/aset/{aset}', [AsetController::class, 'show'])
+    ->name('aset.show');
