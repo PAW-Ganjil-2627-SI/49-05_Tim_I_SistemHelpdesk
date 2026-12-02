@@ -11,11 +11,17 @@
         <p class="text-github-muted mb-0">Kelola master artikel solusi teknis, panduan mandiri, dan langkah
             troubleshooting.</p>
     </div>
-    @can('kelola-faq-baru')
-    <a href="{{ route('faq.create') }}" class="btn btn-custom-gold">
-        <i class="bi bi-plus-lg me-1"></i> Tambah Artikel
-    </a>
-    @endcan
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        <a href="{{ route('faq.referensi') }}" class="btn btn-outline-gold">
+            <i class="bi bi-book me-1"></i> Referensi Panduan IT
+        </a>
+
+        @can('kelola-faq-baru')
+        <a href="{{ route('faq.create') }}" class="btn btn-custom-gold">
+            <i class="bi bi-plus-lg me-1"></i> Tambah Artikel
+        </a>
+        @endcan
+    </div>
 </div>
 
 <div class="card card-custom shadow-sm">
